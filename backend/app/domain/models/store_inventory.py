@@ -4,7 +4,7 @@ from datetime import datetime
 
 @dataclass
 class StoreInventory:
-    id: UUID
+    inventory_id: UUID
     store_id: UUID
     part_id: UUID
     stock_quantity: int

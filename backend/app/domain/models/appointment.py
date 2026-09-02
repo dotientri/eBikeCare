@@ -6,7 +6,7 @@ from app.domain.models.appointment_status import AppointmentStatus
 
 @dataclass
 class Appointment:
-    id: UUID
+    appointment_id: UUID
     customer_id: UUID
     store_id: UUID
     vehicle_id: UUID
