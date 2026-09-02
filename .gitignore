@@ -1,0 +1,109 @@
+# ==========================================
+# Hệ điều hành (OS)
+# ==========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotbackup
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.lnk
+*.cab
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==========================================
+# Trình soạn thảo & IDE
+# ==========================================
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+.history/
+*.code-workspace
+
+# JetBrains (IntelliJ, WebStorm, PyCharm)
+.idea/
+*.iws
+*.iml
+
+# ==========================================
+# Môi trường & Bảo mật (BẮT BUỘC BỎ QUA)
+# ==========================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+*.pem
+*.key
+*.cert
+*.secret
+
+# ==========================================
+# Nhật ký hệ thống (Logs)
+# ==========================================
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==========================================
+# Node.js / JavaScript
+# ==========================================
+node_modules/
+/jspm_packages/
+.npm
+.eslintcache
+.stylelintcache
+.next/
+/out
+/dist
+/build
+
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.env/
+.venv/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ==========================================
+# Java / Maven / Gradle
+# ==========================================
+*.class
+*.bluej
+*.ctxt
+.mtj.tmp/
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+target/
+.gradle/
+build/
