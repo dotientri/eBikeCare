@@ -1,0 +1,8 @@
+fastapi
+sqlmodel
+asyncpg
+PyJWT
+pwdlib[argon2]
+pydantic[email]
+python-dotenv
+python-multipart

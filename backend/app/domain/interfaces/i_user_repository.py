@@ -4,8 +4,8 @@ from abc import ABC, abstractmethod
 from typing import List, Optional
 from uuid import UUID
 
-from backend.app.domain.models import user_role
-from backend.app.domain.models.user import User
+from app.domain.models.user_role import UserRole
+from app.domain.models.user import User
 
 
 class IUserRepository(ABC):
@@ -34,7 +34,7 @@ class IUserRepository(ABC):
     async def update_user(self, user: User) -> User:
         pass
     @abstractmethod
-    async def update_role(self, user_id: UUID, new_role: user_role) -> User:
+    async def update_role(self, user_id: UUID, new_role: UserRole) -> User:
         pass
     @abstractmethod
     async def delete_user(self, user_id: UUID) -> None:

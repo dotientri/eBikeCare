@@ -1,0 +1,58 @@
+pipeline {
+	agent any
+
+	options {
+		timeout(time: 15, unit: 'MINUTES')
+		timestamps()
+	}
+
+	environment {
+		PYTHONUNBUFFERED = '1'
+		PIP_DISABLE_PIP_VERSION_CHECK = '1'
+		PYTHONPATH = '.'
+	}
+
+	stages {
+		stage('Checkout') {
+			steps {
+				checkout scm
+			}
+		}
+
+		stage('Setup Python') {
+			steps {
+				dir('backend') {
+					sh 'python3 -m venv .jenkins-venv'
+					sh '.jenkins-venv/bin/python -m pip install --upgrade pip'
+					sh '.jenkins-venv/bin/python -m pip install -r requirements.txt pytest pytest-asyncio'
+				}
+			}
+		}
+
+		stage('Compile') {
+			steps {
+				dir('backend') {
+					sh '.jenkins-venv/bin/python -m compileall -q main.py app'
+				}
+			}
+		}
+
+		stage('Test') {
+			steps {
+				dir('backend') {
+					sh '.jenkins-venv/bin/python -m pytest -q --junitxml=test-results.xml'
+				}
+			}
+		}
+	}
+
+	post {
+		always {
+			junit allowEmptyResults: true, testResults: 'backend/test-results.xml'
+			archiveArtifacts allowEmptyArchive: true, artifacts: 'backend/test-results.xml'
+		}
+		cleanup {
+			sh 'rm -rf backend/.jenkins-venv backend/.pytest_cache backend/**/__pycache__'
+		}
+	}
+}

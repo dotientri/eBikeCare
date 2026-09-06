@@ -50,6 +50,7 @@ $RECYCLE.BIN/
 *.key
 *.cert
 *.secret
+backend/uploads/
 
 # ==========================================
 # Nhật ký hệ thống (Logs)

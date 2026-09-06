@@ -9,7 +9,7 @@ class StoreCreate(BaseModel):
     address: Optional[str] = None
     latitude: Optional[float] = None
     longitude: Optional[float] = None
-    status: StoreStatus = Field(default=StoreStatus.ACTIVE)
+    status: StoreStatus = Field(default=StoreStatus.OPEN)
 
 class StoreResponse(BaseModel):
     id: UUID

@@ -1,65 +1,99 @@
-from typing import Optional, List
+from typing import List, Optional
 from uuid import UUID
-from sqlmodel.ext.asyncio.session import AsyncSession
+
 from sqlmodel import select
+from sqlmodel.ext.asyncio.session import AsyncSession
+
 from app.domain.interfaces.i_appointment_repository import IAppointmentRepository
 from app.domain.models.appointment import Appointment
 from app.domain.models.appointment_status import AppointmentStatus
 from app.infrastructure.db.models.appointment_db import AppointmentModel
 
+
 class AppointmentRepository(IAppointmentRepository):
     def __init__(self, session: AsyncSession):
         self.session = session
 
+    @staticmethod
+    def _to_domain(item: AppointmentModel) -> Appointment:
+        values = item.model_dump()
+        values["appointment_id"] = values.pop("id")
+        values["current_status"] = AppointmentStatus(values["current_status"])
+        return Appointment(**values)
+
+    async def get_appointments_by_user_id(self, user_id: UUID) -> List[Appointment]:
+        result = await self.session.exec(select(AppointmentModel).where(AppointmentModel.customer_id == user_id))
+        return [self._to_domain(item) for item in result.all()]
+
+    async def get_appointments_by_store_id(self, store_id: UUID) -> List[Appointment]:
+        result = await self.session.exec(select(AppointmentModel).where(AppointmentModel.store_id == store_id))
+        return [self._to_domain(item) for item in result.all()]
+
+    async def get_appointments_by_vehicle_id(self, vehicle_id: UUID) -> List[Appointment]:
+        result = await self.session.exec(select(AppointmentModel).where(AppointmentModel.vehicle_id == vehicle_id))
+        return [self._to_domain(item) for item in result.all()]
+
+    async def get_appointments_by_status_and_store(self, status: AppointmentStatus, store_id: UUID) -> List[Appointment]:
+        result = await self.session.exec(
+            select(AppointmentModel).where(
+                AppointmentModel.store_id == store_id,
+                AppointmentModel.current_status == status.value,
+            )
+        )
+        return [self._to_domain(item) for item in result.all()]
+
+    async def create_appointment(self, appointment: Appointment) -> Appointment:
+        data = appointment.__dict__.copy()
+        data["id"] = data.pop("appointment_id")
+        data["current_status"] = appointment.current_status.value
+        item = AppointmentModel(**data)
+        self.session.add(item)
+        await self.session.commit()
+        await self.session.refresh(item)
+        return self._to_domain(item)
+
+    async def update_appointment(self, appointment: Appointment) -> Appointment:
+        item = await self.session.get(AppointmentModel, appointment.appointment_id)
+        if not item:
+            raise ValueError("appointment_not_found")
+        item.customer_id = appointment.customer_id
+        item.store_id = appointment.store_id
+        item.vehicle_id = appointment.vehicle_id
+        item.schedule_time = appointment.schedule_time
+        item.current_status = appointment.current_status.value
+        item.notes = appointment.notes
+        item.created_at = appointment.created_at
+        await self.session.commit()
+        await self.session.refresh(item)
+        return self._to_domain(item)
+
+    async def update_appointment_status(self, appointment_id: UUID, new_status: AppointmentStatus) -> Appointment:
+        item = await self.session.get(AppointmentModel, appointment_id)
+        if not item:
+            raise ValueError("appointment_not_found")
+        item.current_status = new_status.value
+        await self.session.commit()
+        await self.session.refresh(item)
+        return self._to_domain(item)
+
+    async def delete_appointment(self, appointment_id: UUID) -> None:
+        item = await self.session.get(AppointmentModel, appointment_id)
+        if item:
+            await self.session.delete(item)
+            await self.session.commit()
+
     async def get_by_id(self, appointment_id: UUID) -> Optional[Appointment]:
-        statement = select(AppointmentModel).where(AppointmentModel.id == appointment_id)
-        result = await self.session.exec(statement)
-        db_obj = result.first()
-        if not db_obj:
-            return None
-        data = db_obj.model_dump()
-        data['current_status'] = AppointmentStatus(data['current_status'])
-        return Appointment(**data)
+        item = await self.session.get(AppointmentModel, appointment_id)
+        return self._to_domain(item) if item else None
 
     async def get_by_customer(self, customer_id: UUID) -> List[Appointment]:
-        statement = select(AppointmentModel).where(AppointmentModel.customer_id == customer_id)
-        result = await self.session.exec(statement)
-        appointments = []
-        for obj in result.all():
-            data = obj.model_dump()
-            data['current_status'] = AppointmentStatus(data['current_status'])
-            appointments.append(Appointment(**data))
-        return appointments
+        return await self.get_appointments_by_user_id(customer_id)
 
     async def get_by_store_and_status(self, store_id: UUID, status: AppointmentStatus) -> List[Appointment]:
-        statement = select(AppointmentModel).where(
-            AppointmentModel.store_id == store_id,
-            AppointmentModel.current_status == status.value
-        )
-        result = await self.session.exec(statement)
-        appointments = []
-        for obj in result.all():
-            data = obj.model_dump()
-            data['current_status'] = AppointmentStatus(data['current_status'])
-            appointments.append(Appointment(**data))
-        return appointments
+        return await self.get_appointments_by_status_and_store(status, store_id)
 
     async def create(self, appointment: Appointment) -> Appointment:
-        data = appointment.__dict__.copy()
-        data['current_status'] = appointment.current_status.value
-        db_obj = AppointmentModel(**data)
-        self.session.add(db_obj)
-        await self.session.commit()
-        return appointment
+        return await self.create_appointment(appointment)
 
     async def update_status(self, appointment_id: UUID, new_status: AppointmentStatus) -> Appointment:
-        statement = select(AppointmentModel).where(AppointmentModel.id == appointment_id)
-        result = await self.session.exec(statement)
-        db_obj = result.first()
-        db_obj.current_status = new_status.value
-        self.session.add(db_obj)
-        await self.session.commit()
-        await self.session.refresh(db_obj)
-        data = db_obj.model_dump()
-        data['current_status'] = AppointmentStatus(data['current_status'])
-        return Appointment(**data)
+        return await self.update_appointment_status(appointment_id, new_status)

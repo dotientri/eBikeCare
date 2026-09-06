@@ -9,5 +9,6 @@ class Vehicle:
     owner_id: UUID
     frame_number: str
     vehicle_model: Optional[str]
+    photo_url: Optional[str]
     battery_health: int
     created_at: datetime

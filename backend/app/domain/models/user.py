@@ -1,17 +1,20 @@
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Optional
 from uuid import UUID
 
-from backend.app.domain.models import user_role
+from app.domain.models.user_role import UserRole
 
 
 @dataclass
 class User:
-    user_id: UUID
-    email: str
-    phone_number: str
-    first_name: str
-    last_name: str
-    password: str
-    role: user_role
+    id: UUID
+    full_name: str
+    password_hash: str
+    role: UserRole
+    is_active: bool
     created_at: datetime
+    email: Optional[str] = None
+    phone_number: Optional[str] = None
+    store_id: Optional[UUID] = None
+    is_verified: bool = False

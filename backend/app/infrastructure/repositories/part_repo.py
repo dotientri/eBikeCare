@@ -1,36 +1,68 @@
-from typing import Optional, List
+from typing import List, Optional
 from uuid import UUID
-from sqlmodel.ext.asyncio.session import AsyncSession
+
 from sqlmodel import select
+from sqlmodel.ext.asyncio.session import AsyncSession
+
 from app.domain.interfaces.i_part_repository import IPartRepository
 from app.domain.models.part import Part
 from app.infrastructure.db.models.part_db import PartModel
+
 
 class PartRepository(IPartRepository):
     def __init__(self, session: AsyncSession):
         self.session = session
 
+    @staticmethod
+    def _to_domain(item: PartModel) -> Part:
+        values = item.model_dump()
+        values["part_id"] = values.pop("id")
+        return Part(**values)
+
+    async def get_all_parts(self) -> List[Part]:
+        result = await self.session.exec(select(PartModel))
+        return [self._to_domain(item) for item in result.all()]
+
+    async def get_part_by_name(self, part_name: str) -> List[Part]:
+        result = await self.session.exec(select(PartModel).where(PartModel.part_name.ilike(f"%{part_name}%")))
+        return [self._to_domain(item) for item in result.all()]
+
+    async def get_part_by_id(self, part_id: UUID) -> Optional[Part]:
+        item = await self.session.get(PartModel, part_id)
+        return self._to_domain(item) if item else None
+
+    async def create_part(self, part: Part) -> Part:
+        item = PartModel(id=part.part_id, part_name=part.part_name, base_price=part.base_price, created_at=part.created_at)
+        self.session.add(item)
+        await self.session.commit()
+        await self.session.refresh(item)
+        return self._to_domain(item)
+
+    async def update_part(self, part: Part) -> Part:
+        item = await self.session.get(PartModel, part.part_id)
+        if not item:
+            raise ValueError("part_not_found")
+        item.part_name = part.part_name
+        item.base_price = part.base_price
+        item.created_at = part.created_at
+        await self.session.commit()
+        await self.session.refresh(item)
+        return self._to_domain(item)
+
+    async def delete_part(self, part_id: UUID) -> None:
+        item = await self.session.get(PartModel, part_id)
+        if item:
+            await self.session.delete(item)
+            await self.session.commit()
+
     async def get_by_id(self, part_id: UUID) -> Optional[Part]:
-        statement = select(PartModel).where(PartModel.id == part_id)
-        result = await self.session.exec(statement)
-        db_obj = result.first()
-        if not db_obj:
-            return None
-        return Part(**db_obj.model_dump())
+        return await self.get_part_by_id(part_id)
 
     async def get_all(self) -> List[Part]:
-        statement = select(PartModel)
-        result = await self.session.exec(statement)
-        return [Part(**obj.model_dump()) for obj in result.all()]
+        return await self.get_all_parts()
 
     async def create(self, part: Part) -> Part:
-        db_obj = PartModel(**part.__dict__)
-        self.session.add(db_obj)
-        await self.session.commit()
-        return part
+        return await self.create_part(part)
 
     async def update(self, part: Part) -> Part:
-        db_obj = PartModel(**part.__dict__)
-        await self.session.merge(db_obj)
-        await self.session.commit()
-        return part
+        return await self.update_part(part)

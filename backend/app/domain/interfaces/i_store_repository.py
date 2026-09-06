@@ -1,9 +1,9 @@
 from abc import ABC, abstractmethod
-from ast import Store
+from app.domain.models.store import Store
 from typing import List, Optional
 from uuid import UUID
 
-from backend.app.domain.models.store_status import StoreStatus
+from app.domain.models.store_status import StoreStatus
 
 
 class IStoreRepository(ABC):

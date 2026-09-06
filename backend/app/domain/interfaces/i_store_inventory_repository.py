@@ -3,10 +3,10 @@ from abc import ABC, abstractmethod
 from typing import List, Optional
 from uuid import UUID
 
-from backend.app.domain.models.store_inventory import StoreInventory
+from app.domain.models.store_inventory import StoreInventory
 
 
-class iStoreInventoryRepository(ABC):
+class IStoreInventoryRepository(ABC):
     @abstractmethod
     async def get_by_store_and_part(self, store_id: UUID, part_id: UUID) -> Optional[StoreInventory]:
         pass
