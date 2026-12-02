@@ -1,0 +1,10 @@
+BEGIN;
+
+ALTER TABLE services_log
+    ADD COLUMN IF NOT EXISTS completed_by UUID REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE services_log
+    ADD COLUMN IF NOT EXISTS diagnosis TEXT;
+ALTER TABLE services_log
+    ADD COLUMN IF NOT EXISTS work_performed TEXT;
+
+COMMIT;

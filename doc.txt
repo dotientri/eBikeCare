@@ -1,0 +1,16 @@
+npx ngrok http --url=charming-cat-sharply.ngrok-free.app 8000
+Tranthithanhthao2005@
+Mật khẩu dùng chung: Tri02082005@
+
+Chi nhánh mẫu	Quản lý	Nhân viên
+Quận 1	demo.manager01@evcare.test	demo.staff01@evcare.test
+Quận 3	demo.manager02@evcare.test	demo.staff02@evcare.test
+Quận 5	demo.manager03@evcare.test	demo.staff03@evcare.test
+Quận 7	demo.manager04@evcare.test	demo.staff04@evcare.test
+Bình Thạnh	demo.manager05@evcare.test	demo.staff05@evcare.test
+Gò Vấp	demo.manager06@evcare.test	demo.staff06@evcare.test
+Tân Bình	demo.manager07@evcare.test	demo.staff07@evcare.test
+TP. Thủ Đức	demo.manager08@evcare.test	demo.staff08@evcare.test
+Bình Chánh	demo.manager09@evcare.test	demo.staff09@evcare.test
+Tân Phú	demo.manager10@evcare.test	demo.staff10@evcare.test
+Tài khoản còn lại: admin demo.admin@evcare.test; khách hàng demo.user@evcare.test.

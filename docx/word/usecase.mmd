@@ -1,0 +1,39 @@
+flowchart LR
+    Customer(["Khách hàng"])
+    Staff(["Nhân viên trung tâm"])
+    Manager(["Quản lý trung tâm"])
+    Admin(["Quản trị viên"])
+
+    subgraph System["Hệ thống EV Care"]
+        UC1(["Đăng ký và đăng nhập"])
+        UC2(["Quản lý hồ sơ xe"])
+        UC3(["Tìm trung tâm"])
+        UC4(["Đặt và theo dõi lịch hẹn"])
+        UC5(["Xem và quyết định báo giá"])
+        UC6(["Xem hóa đơn và thanh toán"])
+        UC7(["Tạo nhắc bảo dưỡng"])
+        UC8(["Tiếp nhận lịch hẹn"])
+        UC9(["Cập nhật trạng thái sửa chữa"])
+        UC10(["Ghi báo giá và bằng chứng"])
+        UC11(["Quản lý người dùng"])
+        UC12(["Quản lý trung tâm và dữ liệu"])
+    end
+
+    Customer --> UC1
+    Customer --> UC2
+    Customer --> UC3
+    Customer --> UC4
+    Customer --> UC5
+    Customer --> UC6
+    Customer --> UC7
+
+    Staff --> UC8
+    Staff --> UC9
+    Staff --> UC10
+
+    Manager --> UC8
+    Manager --> UC9
+    Manager --> UC10
+
+    Admin --> UC11
+    Admin --> UC12

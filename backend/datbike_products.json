@@ -1,0 +1,270 @@
+{
+  "source": "https://dat.bike/wp-json/wp/v2/product",
+  "generatedAt": "2026-11-07T12:38:21.183641+00:00",
+  "products": [
+    {
+      "id": 11550,
+      "brand": "Dat Bike",
+      "slug": "dat-bike-era-e1",
+      "name": "Dat Bike ERA E1",
+      "url": "https://dat.bike/product/dat-bike-era-e1/",
+      "category": "vehicle",
+      "priceMin": 33900000,
+      "priceMax": 34900000,
+      "imageUrl": "https://dat.bike/wp-content/uploads/2026/05/VIEW.8-scaled.png"
+    },
+    {
+      "id": 11552,
+      "brand": "Dat Bike",
+      "slug": "dat-bike-era-e2",
+      "name": "Dat Bike ERA E2",
+      "url": "https://dat.bike/product/dat-bike-era-e2/",
+      "category": "vehicle",
+      "priceMin": 29900000,
+      "priceMax": 29900000,
+      "imageUrl": "https://dat.bike/wp-content/uploads/2026/05/VIEW.8-4-scaled.png"
+    },
+    {
+      "id": 4715,
+      "brand": "Dat Bike",
+      "slug": "goi-bao-hanh-pin",
+      "name": "Gói bảo hành pin",
+      "url": "https://dat.bike/product/goi-bao-hanh-pin/",
+      "category": "service",
+      "priceMin": 4990000,
+      "priceMax": 4990000,
+      "imageUrl": null
+    },
+    {
+      "id": 1819,
+      "brand": "Dat Bike",
+      "slug": "bo-phu-kien-chan-bun-de-sau-quantum",
+      "name": "Bộ phụ kiện chắn bùn dè sau Quantum",
+      "url": "https://dat.bike/product/bo-phu-kien-chan-bun-de-sau-quantum/",
+      "category": "accessory",
+      "priceMin": 300000,
+      "priceMax": 300000,
+      "imageUrl": "https://dat.bike/wp-content/uploads/2025/10/Capture.png"
+    },
+    {
+      "id": 1818,
+      "brand": "Dat Bike",
+      "slug": "bo-sac-1800w",
+      "name": "Bộ sạc 1800W",
+      "url": "https://dat.bike/product/bo-sac-1800w/",
+      "category": "accessory",
+      "priceMin": 5000000,
+      "priceMax": 5000000,
+      "imageUrl": "https://dat.bike/wp-content/uploads/2025/10/VQ_DATBIKE181024_5518_Large_0507c167-ae95-4922-ae66-d499516c146b.jpg"
+    },
+    {
+      "id": 1421,
+      "brand": "Dat Bike",
+      "slug": "tay-dat-1-manh-xe-quantum-s",
+      "name": "Tay dắt 1 mảnh xe Quantum S",
+      "url": "https://dat.bike/product/tay-dat-1-manh-xe-quantum-s/",
+      "category": "accessory",
+      "priceMin": 999000,
+      "priceMax": 999000,
+      "imageUrl": "https://dat.bike/wp-content/uploads/2025/10/VQ_DATBIKE181024_5561_Large_21bd2b89-c280-4a66-8fb9-8f66070b27f6.jpg"
+    },
+    {
+      "id": 1817,
+      "brand": "Dat Bike",
+      "slug": "combo-qua-tang",
+      "name": "Combo phụ kiện trị giá 1.500.000Đ",
+      "url": "https://dat.bike/product/combo-qua-tang/",
+      "category": "gift",
+      "priceMin": 1500000,
+      "priceMax": 1500000,
+      "imageUrl": null
+    },
+    {
+      "id": 1815,
+      "brand": "Dat Bike",
+      "slug": "ao-mua-dat-bike-qua-tang-khong-ban",
+      "name": "Áo mưa Dat Bike (quà tặng không bán)",
+      "url": "https://dat.bike/product/ao-mua-dat-bike-qua-tang-khong-ban/",
+      "category": "gift",
+      "priceMin": 0,
+      "priceMax": 0,
+      "imageUrl": null
+    },
+    {
+      "id": 1814,
+      "brand": "Dat Bike",
+      "slug": "tham-cao-su-quantum",
+      "name": "Thảm cao su Quantum",
+      "url": "https://dat.bike/product/tham-cao-su-quantum/",
+      "category": "accessory",
+      "priceMin": 300000,
+      "priceMax": 300000,
+      "imageUrl": null
+    },
+    {
+      "id": 1811,
+      "brand": "Dat Bike",
+      "slug": "phan-quang-quantum",
+      "name": "Phản quang / Quantum",
+      "url": "https://dat.bike/product/phan-quang-quantum/",
+      "category": "accessory",
+      "priceMin": 0,
+      "priceMax": 30000,
+      "imageUrl": null
+    },
+    {
+      "id": 1801,
+      "brand": "Dat Bike",
+      "slug": "guong-chieu-hau-trai-07-ldth-03-18",
+      "name": "Gương chiếu hậu trái 07/LDTH-03/18",
+      "url": "https://dat.bike/product/guong-chieu-hau-trai-07-ldth-03-18/",
+      "category": "accessory",
+      "priceMin": 50000,
+      "priceMax": 50000,
+      "imageUrl": null
+    },
+    {
+      "id": 1798,
+      "brand": "Dat Bike",
+      "slug": "guong-chieu-hau-phai-08-ldth-03-18",
+      "name": "Gương chiếu hậu phải 08/LDTH-03/18",
+      "url": "https://dat.bike/product/guong-chieu-hau-phai-08-ldth-03-18/",
+      "category": "accessory",
+      "priceMin": 50000,
+      "priceMax": 50000,
+      "imageUrl": null
+    },
+    {
+      "id": 1795,
+      "brand": "Dat Bike",
+      "slug": "phuoc-sau-v2",
+      "name": "Phuộc sau V2",
+      "url": "https://dat.bike/product/phuoc-sau-v2/",
+      "category": "accessory",
+      "priceMin": 2000,
+      "priceMax": 2000,
+      "imageUrl": null
+    },
+    {
+      "id": 1785,
+      "brand": "Dat Bike",
+      "slug": "quantum-dxdragon-phien-ban-gioi-han",
+      "name": "Quantum DxDRAGON phiên bản giới hạn",
+      "url": "https://dat.bike/product/quantum-dxdragon-phien-ban-gioi-han/",
+      "category": "vehicle",
+      "priceMin": 52900000,
+      "priceMax": 52900000,
+      "imageUrl": null
+    },
+    {
+      "id": 1774,
+      "brand": "Dat Bike",
+      "slug": "xe-may-dien-quantum-kem-phi-tien-ich",
+      "name": "Xe máy điện Quantum giá 48.900.000Đ",
+      "url": "https://dat.bike/product/xe-may-dien-quantum-kem-phi-tien-ich/",
+      "category": "vehicle",
+      "priceMin": 48900000,
+      "priceMax": 48900000,
+      "imageUrl": "https://dat.bike/wp-content/uploads/2025/10/34_90b9b1e4-9fad-4b53-bf91-039254fe720a.png"
+    },
+    {
+      "id": 1746,
+      "brand": "Dat Bike",
+      "slug": "dat-bike-quantum-s3-gia-full",
+      "name": "DAT BIKE QUANTUM S3 GIÁ FULL",
+      "url": "https://dat.bike/product/dat-bike-quantum-s3-gia-full/",
+      "category": "vehicle",
+      "priceMin": 34900000,
+      "priceMax": 35900000,
+      "imageUrl": "https://dat.bike/wp-content/uploads/2025/10/VIEW.3_e7fb544a-34b3-4f5f-8a08-a7d18aa610ac.png"
+    },
+    {
+      "id": 1740,
+      "brand": "Dat Bike",
+      "slug": "dat-bike-quantum-s2-gia-full",
+      "name": "DAT BIKE QUANTUM S2 GIÁ FULL",
+      "url": "https://dat.bike/product/dat-bike-quantum-s2-gia-full/",
+      "category": "vehicle",
+      "priceMin": 42900000,
+      "priceMax": 43900000,
+      "imageUrl": "https://dat.bike/wp-content/uploads/2025/10/VIEW.3_e7fb544a-34b3-4f5f-8a08-a7d18aa610ac.png"
+    },
+    {
+      "id": 1731,
+      "brand": "Dat Bike",
+      "slug": "dat-bike-quantum-s1-gia-full",
+      "name": "DAT BIKE QUANTUM S1 GIÁ FULL",
+      "url": "https://dat.bike/product/dat-bike-quantum-s1-gia-full/",
+      "category": "vehicle",
+      "priceMin": 49900000,
+      "priceMax": 50900000,
+      "imageUrl": "https://dat.bike/wp-content/uploads/2025/10/VIEW.3_fc68bc1c-b5b1-4142-a417-537bb02ff790.png"
+    },
+    {
+      "id": 1419,
+      "brand": "Dat Bike",
+      "slug": "bo-phu-kien-chan-bun-de-sau-quantum-s",
+      "name": "Bộ phụ kiện chắn bùn dè sau Quantum S",
+      "url": "https://dat.bike/product/bo-phu-kien-chan-bun-de-sau-quantum-s/",
+      "category": "accessory",
+      "priceMin": 300000,
+      "priceMax": 300000,
+      "imageUrl": "https://dat.bike/wp-content/uploads/2025/10/Ch_n_bun_2_37b3ab61-ce5a-4c5d-8c7d-6edead49f853-1.png"
+    },
+    {
+      "id": 1417,
+      "brand": "Dat Bike",
+      "slug": "tham-lot-san-cho-xe-quantum-s",
+      "name": "Thảm lót sàn cho xe Quantum S",
+      "url": "https://dat.bike/product/tham-lot-san-cho-xe-quantum-s/",
+      "category": "accessory",
+      "priceMin": 300000,
+      "priceMax": 300000,
+      "imageUrl": "https://dat.bike/wp-content/uploads/2025/10/VQ_DATBIKE181024_5539-1.png"
+    },
+    {
+      "id": 1415,
+      "brand": "Dat Bike",
+      "slug": "mu-bao-hiem-dat-bike",
+      "name": "Mũ bảo hiểm Dat Bike",
+      "url": "https://dat.bike/product/mu-bao-hiem-dat-bike/",
+      "category": "gift",
+      "priceMin": 0,
+      "priceMax": 0,
+      "imageUrl": "https://dat.bike/wp-content/uploads/2025/10/mubaohiem-1.jpg"
+    },
+    {
+      "id": 1260,
+      "brand": "Dat Bike",
+      "slug": "weaver-2",
+      "name": "Xe mô tô điện Dat Bike Weaver",
+      "url": "https://dat.bike/product/weaver-2/",
+      "category": "vehicle",
+      "priceMin": 39900000,
+      "priceMax": 39900000,
+      "imageUrl": null
+    },
+    {
+      "id": 1256,
+      "brand": "Dat Bike",
+      "slug": "weaver",
+      "name": "Weaver++",
+      "url": "https://dat.bike/product/weaver/",
+      "category": "vehicle",
+      "priceMin": 67300000,
+      "priceMax": 67300000,
+      "imageUrl": null
+    },
+    {
+      "id": 1252,
+      "brand": "Dat Bike",
+      "slug": "quantum",
+      "name": "Xe máy điện Quantum",
+      "url": "https://dat.bike/product/quantum/",
+      "category": "vehicle",
+      "priceMin": 50225000,
+      "priceMax": 52250000,
+      "imageUrl": "https://dat.bike/wp-content/uploads/2025/10/34_90b9b1e4-9fad-4b53-bf91-039254fe720a-1.png"
+    }
+  ]
+}

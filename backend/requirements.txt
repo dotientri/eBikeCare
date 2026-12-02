@@ -1,5 +1,6 @@
 fastapi
 sqlmodel
+greenlet
 asyncpg
 PyJWT
 pwdlib[argon2]
